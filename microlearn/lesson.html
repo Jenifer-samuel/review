@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lesson • MicroLearn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/workspace/microlearn/css/styles.css" />
+  <link rel="icon" href="/workspace/microlearn/assets/favicon.png" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/workspace/microlearn/index.html">
+        <div class="logo">μ</div>
+        <div class="title">MicroLearn</div>
+      </a>
+      <nav class="nav">
+        <a href="/workspace/microlearn/index.html#courses" class="nav-link">Courses</a>
+        <a href="#" class="nav-link" id="toggleTheme">Theme</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container lesson-layout">
+    <aside class="lesson-sidebar" id="lessonSidebar"></aside>
+    <section class="lesson-content">
+      <div class="video-wrap">
+        <video id="lessonVideo" controls playsinline></video>
+      </div>
+      <article>
+        <h1 id="lessonTitle"></h1>
+        <p id="lessonDescription"></p>
+      </article>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="quiz">Quiz</button>
+        <button class="tab" data-tab="code">Code</button>
+      </div>
+
+      <section id="tab-quiz" class="tab-panel active">
+        <div id="quizContainer"></div>
+      </section>
+
+      <section id="tab-code" class="tab-panel">
+        <div class="editor-toolbar">
+          <select id="languageSelect">
+            <option value="javascript">JavaScript</option>
+          </select>
+          <button id="runCode" class="btn btn-primary">Run</button>
+          <button id="resetCode" class="btn">Reset</button>
+        </div>
+        <div id="editor" class="editor"></div>
+        <pre id="output" class="output" aria-live="polite"></pre>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Lesson</div>
+      <a class="link" href="/workspace/microlearn/index.html">Back to Home</a>
+    </div>
+  </footer>
+
+  <script src="/workspace/microlearn/js/data.js"></script>
+  <script src="/workspace/microlearn/js/quiz.js"></script>
+  <script src="/workspace/microlearn/js/editor.js"></script>
+  <script>
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab');
+      if (!btn) return;
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+    });
+  </script>
+</body>
+</html>

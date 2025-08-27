@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MicroLearn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/workspace/microlearn/css/styles.css" />
+  <link rel="icon" href="/workspace/microlearn/assets/favicon.png" />
+  <meta name="theme-color" content="#0ea5e9" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo">μ</div>
+        <div class="title">MicroLearn</div>
+      </div>
+      <nav class="nav">
+        <a href="#courses" class="nav-link">Courses</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#profile" class="nav-link" id="navProfile">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Learn tech in 2–3 minute bites</h1>
+      <p>Programming, DSA, and Industry 4.0 — watch concise videos, take quick quizzes, and code what you learn.</p>
+      <div class="actions">
+        <a href="#courses" class="btn btn-primary">Browse Courses</a>
+      </div>
+    </section>
+
+    <section id="courses" class="courses-section">
+      <div class="section-head">
+        <h2>Featured Courses</h2>
+        <div class="search">
+          <input id="searchInput" type="search" placeholder="Search courses..." />
+        </div>
+      </div>
+      <div id="courseGrid" class="grid"></div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>Why MicroLearn?</h2>
+      <ul>
+        <li>Micro-videos that fit your schedule</li>
+        <li>Concept checks with instant feedback</li>
+        <li>Practice in the browser with a built-in code editor</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> MicroLearn</div>
+      <a href="#" id="installPwa" class="link">Install App</a>
+    </div>
+  </footer>
+
+  <script src="/workspace/microlearn/js/data.js"></script>
+  <script src="/workspace/microlearn/js/app.js"></script>
+</body>
+</html>
