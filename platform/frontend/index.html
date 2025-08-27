@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Multi-language Online Compiler</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+      header { padding: 16px 24px; background: #111827; border-bottom: 1px solid #1f2937; }
+      main { padding: 16px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .card { background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 12px; }
+      select, textarea, input, button { width: 100%; box-sizing: border-box; background: #0b1220; color: #e2e8f0; border: 1px solid #1f2937; border-radius: 6px; padding: 8px; }
+      textarea { min-height: 280px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 14px; }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .output { white-space: pre-wrap; background: #0b1220; padding: 8px; min-height: 120px; border-radius: 6px; border: 1px solid #1f2937; }
+      button { cursor: pointer; background: #2563eb; border: none; }
+      button:disabled { background: #374151; cursor: not-allowed; }
+      footer { padding: 12px 24px; color: #94a3b8; }
+      a { color: #60a5fa; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h2>Multi-language Online Compiler</h2>
+    </header>
+    <main>
+      <section class="card">
+        <div class="row">
+          <div>
+            <label>Language</label>
+            <select id="language"></select>
+          </div>
+          <div>
+            <label>Timeout (ms)</label>
+            <input id="timeout" type="number" min="100" max="30000" value="8000" />
+          </div>
+        </div>
+        <div style="margin-top:8px">
+          <label>Code</label>
+          <textarea id="code" placeholder="Write your code here"></textarea>
+        </div>
+        <div style="margin-top:8px">
+          <label>stdin</label>
+          <textarea id="stdin" placeholder="Optional standard input"></textarea>
+        </div>
+        <div style="margin-top:8px">
+          <button id="run">Run</button>
+        </div>
+      </section>
+      <section class="card">
+        <div>
+          <h3>Result</h3>
+          <div class="row">
+            <div>
+              <label>stdout</label>
+              <div id="stdout" class="output"></div>
+            </div>
+            <div>
+              <label>stderr</label>
+              <div id="stderr" class="output"></div>
+            </div>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <div>
+              <label>Exit code</label>
+              <div id="exitCode" class="output"></div>
+            </div>
+            <div>
+              <label>Duration (ms)</label>
+              <div id="duration" class="output"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <small>Runs code in Docker with no network. Extend server-side `server/languages.js` to add more languages.</small>
+    </footer>
+    <script>
+      const languageSelect = document.getElementById('language');
+      const codeTextarea = document.getElementById('code');
+      const stdinTextarea = document.getElementById('stdin');
+      const runBtn = document.getElementById('run');
+      const stdoutEl = document.getElementById('stdout');
+      const stderrEl = document.getElementById('stderr');
+      const exitCodeEl = document.getElementById('exitCode');
+      const durationEl = document.getElementById('duration');
+      const timeoutInput = document.getElementById('timeout');
+
+      async function loadLanguages() {
+        const res = await fetch('/api/languages');
+        const data = await res.json();
+        for (const lang of data.languages) {
+          const opt = document.createElement('option');
+          opt.value = lang.key;
+          opt.textContent = `${lang.name}${lang.versionHint ? ' - ' + lang.versionHint : ''}`;
+          languageSelect.appendChild(opt);
+        }
+        // Defaults
+        languageSelect.value = 'python';
+        codeTextarea.value = 'print(input())\n';
+      }
+
+      async function runCode() {
+        runBtn.disabled = true;
+        stdoutEl.textContent = '';
+        stderrEl.textContent = '';
+        exitCodeEl.textContent = '';
+        durationEl.textContent = '';
+        try {
+          const payload = {
+            language: languageSelect.value,
+            code: codeTextarea.value,
+            stdin: stdinTextarea.value,
+            timeoutMs: Number(timeoutInput.value) || undefined,
+          };
+          const res = await fetch('/api/execute', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            stderrEl.textContent = data.error || 'Request failed';
+          } else {
+            stdoutEl.textContent = data.stdout || '';
+            stderrEl.textContent = data.stderr || '';
+            exitCodeEl.textContent = String(data.exitCode);
+            durationEl.textContent = String(data.durationMs);
+          }
+        } catch (e) {
+          stderrEl.textContent = String(e);
+        } finally {
+          runBtn.disabled = false;
+        }
+      }
+
+      runBtn.addEventListener('click', runCode);
+      loadLanguages();
+    </script>
+  </body>
+  </html>
+

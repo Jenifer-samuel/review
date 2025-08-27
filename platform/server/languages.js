@@ -1,0 +1,72 @@
+const languages = {
+  c: {
+    name: "C",
+    filename: "Main.c",
+    image: "gcc:13",
+    compile: "gcc Main.c -O2 -std=c17 -static -s -o Main",
+    run: "./Main {args}",
+    defaultTimeoutMs: 8000,
+    versionHint: "gcc 13",
+  },
+  cpp: {
+    name: "C++",
+    filename: "Main.cpp",
+    image: "gcc:13",
+    compile: "g++ Main.cpp -O2 -std=gnu++17 -static -s -o Main",
+    run: "./Main {args}",
+    defaultTimeoutMs: 8000,
+    versionHint: "g++ 13",
+  },
+  java: {
+    name: "Java",
+    filename: "Main.java",
+    image: "eclipse-temurin:21-jdk",
+    compile: "javac Main.java",
+    run: "java -XX:+ExitOnOutOfMemoryError Main {args}",
+    defaultTimeoutMs: 10000,
+    versionHint: "Temurin 21",
+  },
+  python: {
+    name: "Python",
+    filename: "main.py",
+    image: "python:3.11-alpine",
+    run: "python3 main.py {args}",
+    defaultTimeoutMs: 6000,
+    versionHint: "Python 3.11",
+  },
+  javascript: {
+    name: "JavaScript (Node.js)",
+    filename: "main.js",
+    image: "node:20-alpine",
+    run: "node main.js {args}",
+    defaultTimeoutMs: 6000,
+    versionHint: "Node 20",
+  },
+  go: {
+    name: "Go",
+    filename: "main.go",
+    image: "golang:1.22-alpine",
+    run: "sh -lc 'GOFLAGS=-buildvcs=false go run main.go {args}'",
+    defaultTimeoutMs: 8000,
+    versionHint: "Go 1.22",
+  },
+  ruby: {
+    name: "Ruby",
+    filename: "main.rb",
+    image: "ruby:3.3-alpine",
+    run: "ruby main.rb {args}",
+    defaultTimeoutMs: 6000,
+    versionHint: "Ruby 3.3",
+  },
+  php: {
+    name: "PHP",
+    filename: "index.php",
+    image: "php:8.3-cli-alpine",
+    run: "php index.php {args}",
+    defaultTimeoutMs: 6000,
+    versionHint: "PHP 8.3",
+  },
+};
+
+export default languages;
+
